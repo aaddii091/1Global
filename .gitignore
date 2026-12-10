@@ -1,0 +1,2 @@
+# Compiled binary (go build -o bin/pipetime ./cmd/pipetime)
+/bin/
