@@ -1,0 +1,36 @@
+PIPELINE TIME REPORT
+3 pipelines (2 success, 1 failed) · 56m40s total wall time · 2m48s waiting between stages
+Most time is spent in stage "test": 63.9% of all pipeline time.
+
+WHERE THE TIME GOES (all pipelines)
+STAGE      SHARE                        TOTAL   AVG     MAX     RUNS
+build      █████░░░░░░░░░░░░░░░  24.1%  13m40s  4m33s   5m10s   3
+test       █████████████░░░░░░░  63.9%  36m12s  12m04s  14m32s  3
+deploy     █░░░░░░░░░░░░░░░░░░░  7.1%   4m00s   2m00s   2m30s   2
+(waiting)  █░░░░░░░░░░░░░░░░░░░  4.9%   2m48s   -       -       -
+
+JOBS BY TOTAL TIME
+JOB                STAGE   TOTAL   AVG     MAX     RUNS  BOTTLENECK
+integration-tests  test    35m05s  11m42s  14m30s  3     2 of 3
+unit-tests         test    23m10s  7m43s   8m00s   3     1 of 3
+compile            build   13m40s  4m33s   5m10s   3     3 of 3
+deploy-staging     deploy  4m00s   2m00s   2m30s   2     2 of 2
+lint               build   3m20s   1m07s   1m15s   3     0 of 3
+
+PIPELINE 1001 · success · 21m00s · started 2026-12-01 10:00:00 UTC
+  STAGE   STATUS   START     WAIT  WALL    SHARE  BOTTLENECK
+  build   success  10:00:00  -     4m30s   21.4%  compile (4m30s)
+  test    success  10:04:40  10s   14m32s  69.2%  integration-tests (14m30s)
+  deploy  success  10:19:30  18s   1m30s   7.1%   deploy-staging (1m30s)
+
+PIPELINE 1002 · failed · 13m00s · started 2026-12-01 11:00:00 UTC
+  STAGE   STATUS   START     WAIT  WALL   SHARE  BOTTLENECK
+  build   success  11:00:00  -     5m10s  39.7%  compile (5m10s)
+  test    failed   11:05:20  10s   7m40s  59.0%  unit-tests (7m40s)
+  deploy  skipped  -         -     -      -      -
+
+PIPELINE 1003 · success · 22m40s · started 2026-12-01 12:00:00 UTC
+  STAGE   STATUS   START     WAIT   WALL    SHARE  BOTTLENECK
+  build   success  12:00:00  -      4m00s   17.6%  compile (4m00s)
+  test    success  12:06:00  2m00s  14m00s  61.8%  integration-tests (13m55s)
+  deploy  success  12:20:10  10s    2m30s   11.0%  deploy-staging (2m30s)
