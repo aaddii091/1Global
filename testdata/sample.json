@@ -1,0 +1,19 @@
+[
+  { "pipeline_id": "1001", "name": "compile",           "stage": "build",  "status": "success", "started_at": "2026-12-01T10:00:00Z", "finished_at": "2026-12-01T10:04:30Z" },
+  { "pipeline_id": "1001", "name": "lint",              "stage": "build",  "status": "success", "started_at": "2026-12-01T10:00:05Z", "finished_at": "2026-12-01T10:01:20Z" },
+  { "pipeline_id": "1001", "name": "unit-tests",        "stage": "test",   "status": "success", "started_at": "2026-12-01T10:04:40Z", "finished_at": "2026-12-01T10:12:40Z" },
+  { "pipeline_id": "1001", "name": "integration-tests", "stage": "test",   "status": "success", "started_at": "2026-12-01T10:04:42Z", "finished_at": "2026-12-01T10:19:12Z" },
+  { "pipeline_id": "1001", "name": "deploy-staging",    "stage": "deploy", "status": "success", "started_at": "2026-12-01T10:19:30Z", "finished_at": "2026-12-01T10:21:00Z" },
+
+  { "pipeline_id": "1002", "name": "compile",           "stage": "build",  "status": "success", "started_at": "2026-12-01T11:00:00Z", "finished_at": "2026-12-01T11:05:10Z" },
+  { "pipeline_id": "1002", "name": "lint",              "stage": "build",  "status": "success", "started_at": "2026-12-01T11:00:03Z", "finished_at": "2026-12-01T11:01:00Z" },
+  { "pipeline_id": "1002", "name": "unit-tests",        "stage": "test",   "status": "success", "started_at": "2026-12-01T11:05:20Z", "finished_at": "2026-12-01T11:13:00Z" },
+  { "pipeline_id": "1002", "name": "integration-tests", "stage": "test",   "status": "failed",  "started_at": "2026-12-01T11:05:25Z", "finished_at": "2026-12-01T11:12:05Z" },
+  { "pipeline_id": "1002", "name": "deploy-staging",    "stage": "deploy", "status": "skipped", "started_at": null,                   "finished_at": null },
+
+  { "pipeline_id": "1003", "name": "compile",           "stage": "build",  "status": "success", "started_at": "2026-12-01T12:00:00Z", "finished_at": "2026-12-01T12:04:00Z" },
+  { "pipeline_id": "1003", "name": "lint",              "stage": "build",  "status": "success", "started_at": "2026-12-01T12:00:02Z", "finished_at": "2026-12-01T12:01:10Z" },
+  { "pipeline_id": "1003", "name": "unit-tests",        "stage": "test",   "status": "success", "started_at": "2026-12-01T12:06:00Z", "finished_at": "2026-12-01T12:13:30Z" },
+  { "pipeline_id": "1003", "name": "integration-tests", "stage": "test",   "status": "success", "started_at": "2026-12-01T12:06:05Z", "finished_at": "2026-12-01T12:20:00Z" },
+  { "pipeline_id": "1003", "name": "deploy-staging",    "stage": "deploy", "status": "success", "started_at": "2026-12-01T12:20:10Z", "finished_at": "2026-12-01T12:22:40Z" }
+]
