@@ -36,7 +36,7 @@ func main() {
 func run(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 	fs := flag.NewFlagSet("pipetime", flag.ContinueOnError)
 	fs.SetOutput(stderr)
-	top := fs.Int("top", 10, "number of jobs to list in the jobs table (0 = all)")
+	top := fs.Int("top", 5, "number of slowest jobs to list (0 = all)")
 	format := fs.String("format", "text", "output format: text or json")
 	fs.Usage = func() {
 		fmt.Fprintln(stderr, "Usage: pipetime [flags] <jobs.json>")

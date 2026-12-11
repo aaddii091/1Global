@@ -80,7 +80,7 @@ func TestRenderPipelineThatNeverRan(t *testing.T) {
 	if err := Render(&out, analysis.Analyze(jobs), Options{}); err != nil {
 		t.Fatal(err)
 	}
-	if !bytes.Contains(out.Bytes(), []byte("PIPELINE 9 · skipped · did not run")) {
+	if !bytes.Contains(out.Bytes(), []byte("Pipeline 9 · skipped · did not run")) {
 		t.Errorf("missing did-not-run line in:\n%s", out.String())
 	}
 }

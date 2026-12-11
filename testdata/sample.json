@@ -15,5 +15,12 @@
   { "pipeline_id": "1003", "name": "lint",              "stage": "build",  "status": "success", "started_at": "2026-12-01T12:00:02Z", "finished_at": "2026-12-01T12:01:10Z" },
   { "pipeline_id": "1003", "name": "unit-tests",        "stage": "test",   "status": "success", "started_at": "2026-12-01T12:06:00Z", "finished_at": "2026-12-01T12:13:30Z" },
   { "pipeline_id": "1003", "name": "integration-tests", "stage": "test",   "status": "success", "started_at": "2026-12-01T12:06:05Z", "finished_at": "2026-12-01T12:20:00Z" },
-  { "pipeline_id": "1003", "name": "deploy-staging",    "stage": "deploy", "status": "success", "started_at": "2026-12-01T12:20:10Z", "finished_at": "2026-12-01T12:22:40Z" }
+  { "pipeline_id": "1003", "name": "deploy-staging",    "stage": "deploy", "status": "success", "started_at": "2026-12-01T12:20:10Z", "finished_at": "2026-12-01T12:22:40Z" },
+
+  { "pipeline_id": "1004", "name": "compile",           "stage": "build",  "status": "success", "started_at": "2026-12-01T13:00:00Z", "finished_at": "2026-12-01T13:04:20Z" },
+  { "pipeline_id": "1004", "name": "lint",              "stage": "build",  "status": "success", "started_at": "2026-12-01T13:00:04Z", "finished_at": "2026-12-01T13:01:10Z" },
+  { "pipeline_id": "1004", "name": "unit-tests",        "stage": "test",   "status": "success", "started_at": "2026-12-01T13:04:30Z", "finished_at": "2026-12-01T13:12:00Z" },
+  { "pipeline_id": "1004", "name": "integration-tests", "stage": "test",   "status": "failed",  "started_at": "2026-12-01T13:04:32Z", "finished_at": "2026-12-01T13:10:02Z" },
+  { "pipeline_id": "1004", "name": "integration-tests", "stage": "test",   "status": "success", "started_at": "2026-12-01T13:10:20Z", "finished_at": "2026-12-01T13:24:20Z" },
+  { "pipeline_id": "1004", "name": "deploy-staging",    "stage": "deploy", "status": "success", "started_at": "2026-12-01T13:24:40Z", "finished_at": "2026-12-01T13:26:40Z" }
 ]

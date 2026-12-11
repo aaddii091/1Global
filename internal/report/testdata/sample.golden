@@ -1,36 +1,65 @@
 PIPELINE TIME REPORT
-3 pipelines (2 success, 1 failed) · 56m40s total wall time · 2m48s waiting between stages
-Most time is spent in stage "test": 63.9% of all pipeline time.
+4 pipelines (3 success, 1 failed) · 1h23m20s total wall time · 3m18s waiting between stages
+Speed up first: stage "test" (67.2% of all pipeline time). See section 4.
 
 WHERE THE TIME GOES (all pipelines)
-STAGE      SHARE                        TOTAL   AVG     MAX     RUNS
-build      █████░░░░░░░░░░░░░░░  24.1%  13m40s  4m33s   5m10s   3
-test       █████████████░░░░░░░  63.9%  36m12s  12m04s  14m32s  3
-deploy     █░░░░░░░░░░░░░░░░░░░  7.1%   4m00s   2m00s   2m30s   2
-(waiting)  █░░░░░░░░░░░░░░░░░░░  4.9%   2m48s   -       -       -
+  STAGE      SHARE                        TOTAL   AVG     MAX     RUNS
+  build      ████░░░░░░░░░░░░░░░░  21.6%  18m00s  4m30s   5m10s   4
+  test       █████████████░░░░░░░  67.2%  56m02s  14m01s  19m50s  4
+  deploy     █░░░░░░░░░░░░░░░░░░░  7.2%   6m00s   2m00s   2m30s   3
+  (waiting)  █░░░░░░░░░░░░░░░░░░░  4.0%   3m18s   -       -       -
 
-JOBS BY TOTAL TIME
-JOB                STAGE   TOTAL   AVG     MAX     RUNS  BOTTLENECK
-integration-tests  test    35m05s  11m42s  14m30s  3     2 of 3
-unit-tests         test    23m10s  7m43s   8m00s   3     1 of 3
-compile            build   13m40s  4m33s   5m10s   3     3 of 3
-deploy-staging     deploy  4m00s   2m00s   2m30s   2     2 of 2
-lint               build   3m20s   1m07s   1m15s   3     0 of 3
+1. PIPELINE AND STAGE DURATIONS
 
-PIPELINE 1001 · success · 21m00s · started 2026-12-01 10:00:00 UTC
-  STAGE   STATUS   START     WAIT  WALL    SHARE  BOTTLENECK
-  build   success  10:00:00  -     4m30s   21.4%  compile (4m30s)
-  test    success  10:04:40  10s   14m32s  69.2%  integration-tests (14m30s)
-  deploy  success  10:19:30  18s   1m30s   7.1%   deploy-staging (1m30s)
+Pipeline 1001 · success · 21m00s · started 2026-12-01 10:00:00 UTC
+  STAGE   STATUS   START     WAIT  DURATION  SHARE  BOTTLENECK         ITS TIME
+  build   success  10:00:00  -     4m30s     21.4%  compile            4m30s
+  test    success  10:04:40  10s   14m32s    69.2%  integration-tests  14m30s
+  deploy  success  10:19:30  18s   1m30s     7.1%   deploy-staging     1m30s
 
-PIPELINE 1002 · failed · 13m00s · started 2026-12-01 11:00:00 UTC
-  STAGE   STATUS   START     WAIT  WALL   SHARE  BOTTLENECK
-  build   success  11:00:00  -     5m10s  39.7%  compile (5m10s)
-  test    failed   11:05:20  10s   7m40s  59.0%  unit-tests (7m40s)
-  deploy  skipped  -         -     -      -      -
+Pipeline 1002 · failed · 13m00s · started 2026-12-01 11:00:00 UTC
+  STAGE   STATUS   START     WAIT  DURATION  SHARE  BOTTLENECK  ITS TIME
+  build   success  11:00:00  -     5m10s     39.7%  compile     5m10s
+  test    failed   11:05:20  10s   7m40s     59.0%  unit-tests  7m40s
+  deploy  skipped  -         -     -         -      -           -
 
-PIPELINE 1003 · success · 22m40s · started 2026-12-01 12:00:00 UTC
-  STAGE   STATUS   START     WAIT   WALL    SHARE  BOTTLENECK
-  build   success  12:00:00  -      4m00s   17.6%  compile (4m00s)
-  test    success  12:06:00  2m00s  14m00s  61.8%  integration-tests (13m55s)
-  deploy  success  12:20:10  10s    2m30s   11.0%  deploy-staging (2m30s)
+Pipeline 1003 · success · 22m40s · started 2026-12-01 12:00:00 UTC
+  STAGE   STATUS   START     WAIT   DURATION  SHARE  BOTTLENECK         ITS TIME
+  build   success  12:00:00  -      4m00s     17.6%  compile            4m00s
+  test    success  12:06:00  2m00s  14m00s    61.8%  integration-tests  13m55s
+  deploy  success  12:20:10  10s    2m30s     11.0%  deploy-staging     2m30s
+
+Pipeline 1004 · success · 26m40s · started 2026-12-01 13:00:00 UTC
+  STAGE   STATUS   START     WAIT  DURATION  SHARE  BOTTLENECK                     ITS TIME
+  build   success  13:00:00  -     4m20s     16.2%  compile                        4m20s
+  test    success  13:04:30  10s   19m50s    74.4%  integration-tests (attempt 2)  14m00s
+  deploy  success  13:24:40  20s   2m00s     7.5%   deploy-staging                 2m00s
+
+2. SLOWEST JOBS (top 5)
+  #  JOB                            PIPELINE  STAGE  DURATION  STATUS   STARTED
+  1  integration-tests              1001      test   14m30s    success  2026-12-01 10:04:42
+  2  integration-tests (attempt 2)  1004      test   14m00s    success  2026-12-01 13:10:20
+  3  integration-tests              1003      test   13m55s    success  2026-12-01 12:06:05
+  4  unit-tests                     1001      test   8m00s     success  2026-12-01 10:04:40
+  5  unit-tests                     1002      test   7m40s     success  2026-12-01 11:05:20
+
+3. FAILED AND RETRIED JOBS
+
+Failed (did not pass):
+  JOB                PIPELINE  STAGE  ATTEMPTS  FINAL STATUS  TIME IN FAILED RUNS
+  integration-tests  1002      test   1         failed        6m40s
+
+Failed first, passed on retry:
+  JOB                PIPELINE  STAGE  ATTEMPTS  TIME IN FAILED RUNS  DELAY CAUSED
+  integration-tests  1004      test   2         5m30s                5m48s
+
+4. STAGE TO SPEED UP FIRST: test
+  - It takes 56m02s, 67.2% of all pipeline time: the largest share of any stage (next is
+    "build" at 21.6%).
+  - It ran in 4 of 4 pipelines, 14m01s on average. Stages run one after another, so
+    every second saved here comes straight off the pipeline's duration.
+  - integration-tests was the last job to finish in 3 of those 4 runs, so it decides how
+    long the stage takes. Speeding up that job alone would save up to 25m22s in total
+    (8m27s per run on average) before another job becomes the limit.
+  - 1 job in this stage failed and only passed on retry, delaying the stage by 5m48s;
+    fixing those flaky failures would recover that time as well.
